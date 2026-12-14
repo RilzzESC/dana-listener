@@ -1,5 +1,5 @@
 
-name: Android APK Build
+name: DANA Notification Listener APK Build
 
 on:
   workflow_dispatch:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build:
-    name: Build DANA Listener APK
+    name: Build Android APK
     runs-on: ubuntu-latest
 
     steps:
@@ -25,23 +25,19 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Install Android SDK Packages
+      - name: Accept SDK Licenses
+        run: |
+          yes | sdkmanager --licenses
+
+      - name: Install SDK Packages
         run: |
           sdkmanager --install \
             "platform-tools" \
             "platforms;android-35" \
             "build-tools;35.0.0"
-
-      - name: Accept Android Licenses
-        run: |
-          yes | sdkmanager --licenses
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
 
       - name: Install Gradle 8.9
         run: |
@@ -51,16 +47,16 @@ jobs:
           sudo unzip -q gradle-8.9-bin.zip -d /opt
           echo "/opt/gradle-8.9/bin" >> "$GITHUB_PATH"
 
-      - name: Check Project Structure
+      - name: Verify Project
         run: |
-          echo "Repository files:"
+          echo "Project structure:"
           ls -la
-          echo "App directory:"
           ls -la app
-
-      - name: Build Debug APK
-        run: |
+          echo "Gradle:"
           gradle --version
+
+      - name: Build APK
+        run: |
           gradle --no-daemon clean :app:assembleDebug
 
       - name: Verify APK
@@ -71,7 +67,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: rilzz-dana-listener-debug
+          name: DANA-Notification-Listener
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
