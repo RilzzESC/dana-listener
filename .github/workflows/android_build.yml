@@ -49,10 +49,10 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       # 6. Grant permission to Gradle Wrapper
-      - name: Prepare Gradle Wrapper
-        run: |
-          chmod +x gradlew
-          ./gradlew --version
+      # - name: Prepare Gradle Wrapper
+      #   run: |
+      #     chmod +x gradlew
+      #     ./gradlew --version
 
       # 7. Build APK
       - name: Build Debug APK
